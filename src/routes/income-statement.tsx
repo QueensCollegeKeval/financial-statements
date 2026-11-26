@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router"
  
-export const Route = createFileRoute("/income-statements")({
+export const Route = createFileRoute("/income-statement")({
   head: () => ({ meta: [{ title: "Income Statement 20X5 | Kissena Baked Goods" }] }),
   component: IncomeStatement,
 })

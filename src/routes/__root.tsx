@@ -53,7 +53,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
     activeProps={{ className: "font-semibold underline decoration-brand underline-offset-8" }}
     activeOptions={{ exact: true }}>Home</Link>
 
-<Link to="/income-statements" className="text-ink-soft hover:text-ink"
+<Link to="/income-statement" className="text-ink-soft hover:text-ink"
   activeProps={{ className: "font-semibold underline decoration-brand underline-offset-8" }}>
   Income Statement
 </Link>

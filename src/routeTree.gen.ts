@@ -12,7 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BalanceSheetRouteImport } from './routes/balance-sheet'
 import { Route as DisclosuresRouteImport } from './routes/disclosures'
-import { Route as IncomeStatementsRouteImport } from './routes/income-statements'
+import { Route as IncomeStatementRouteImport } from './routes/income-statement'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -29,9 +29,9 @@ const DisclosuresRoute = DisclosuresRouteImport.update({
   path: '/disclosures',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IncomeStatementsRoute = IncomeStatementsRouteImport.update({
-  id: '/income-statements',
-  path: '/income-statements',
+const IncomeStatementRoute = IncomeStatementRouteImport.update({
+  id: '/income-statement',
+  path: '/income-statement',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -39,35 +39,34 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/balance-sheet': typeof BalanceSheetRoute
   '/disclosures': typeof DisclosuresRoute
-  '/income-statements': typeof IncomeStatementsRoute
+  '/income-statement': typeof IncomeStatementRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/balance-sheet': typeof BalanceSheetRoute
   '/disclosures': typeof DisclosuresRoute
-  '/income-statements': typeof IncomeStatementsRoute
+  '/income-statement': typeof IncomeStatementRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/balance-sheet': typeof BalanceSheetRoute
   '/disclosures': typeof DisclosuresRoute
-  '/income-statements': typeof IncomeStatementsRoute
+  '/income-statement': typeof IncomeStatementRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/balance-sheet' | '/disclosures' | '/income-statements'
+  fullPaths: '/' | '/balance-sheet' | '/disclosures' | '/income-statement'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/balance-sheet' | '/disclosures' | '/income-statements'
-  id:
-    '__root__' | '/' | '/balance-sheet' | '/disclosures' | '/income-statements'
+  to: '/' | '/balance-sheet' | '/disclosures' | '/income-statement'
+  id: '__root__' | '/' | '/balance-sheet' | '/disclosures' | '/income-statement'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BalanceSheetRoute: typeof BalanceSheetRoute
   DisclosuresRoute: typeof DisclosuresRoute
-  IncomeStatementsRoute: typeof IncomeStatementsRoute
+  IncomeStatementRoute: typeof IncomeStatementRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -93,11 +92,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DisclosuresRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/income-statements': {
-      id: '/income-statements'
-      path: '/income-statements'
-      fullPath: '/income-statements'
-      preLoaderRoute: typeof IncomeStatementsRouteImport
+    '/income-statement': {
+      id: '/income-statement'
+      path: '/income-statement'
+      fullPath: '/income-statement'
+      preLoaderRoute: typeof IncomeStatementRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -107,7 +106,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BalanceSheetRoute: BalanceSheetRoute,
   DisclosuresRoute: DisclosuresRoute,
-  IncomeStatementsRoute: IncomeStatementsRoute,
+  IncomeStatementRoute: IncomeStatementRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
