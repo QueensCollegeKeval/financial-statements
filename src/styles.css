@@ -1,7 +1,7 @@
 @import "tailwindcss";
- 
 @theme {
-  --color-page: #131a24;
+ 
+ --color-page: #131a24;
   --color-surface: #202936;
   --color-raised: #2c394b;
   --color-edge: #8798ad;
@@ -19,6 +19,7 @@
     font-family: Arial, sans-serif;
   }
 }
+
 @theme {
   --font-display: "Bricolage Grotesque", Arial, sans-serif;
   --font-body: "IBM Plex Sans", Arial, sans-serif;

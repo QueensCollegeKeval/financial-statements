@@ -2,6 +2,7 @@ import { TanStackDevtools } from '@tanstack/react-devtools'
 import { createRootRoute, HeadContent, Link, Scripts } from '@tanstack/react-router'
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 
+
 import appCss from '../styles.css?url'
 
 export const Route = createRootRoute({
@@ -15,15 +16,23 @@ export const Route = createRootRoute({
         content: 'width=device-width, initial-scale=1',
       },
       {
-        title: 'TanStack Start Starter',
+        title: 'Kissena Baked Goods',
       },
     ],
-    links: [
-      {
-        rel: 'stylesheet',
-        href: appCss,
-      },
-    ],
+   
+links: [
+  { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+  {
+    rel: 'stylesheet',
+    href: appCss,
+  },
+  {
+    rel: 'icon',
+    type: 'image/svg+xml',
+    href: '/favicon.svg',
+  },
+],
+ 
   }),
   shellComponent: RootDocument,
 })
@@ -34,64 +43,45 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       <head>
         <HeadContent />
       </head>
-      <body>
+<body>
+  
+    <header className="border-b border-edge">
+  <div className="max-w-4xl mx-auto px-6 py-4 flex flex-wrap gap-6 items-center justify-between">
+    <Link to="/" className="font-display text-xl">Kissena Baked Goods</Link>
+    <nav className="flex flex-wrap gap-6" aria-label="Site menu">
+  <Link to="/" className="text-ink-soft hover:text-ink"
+    activeProps={{ className: "font-semibold underline decoration-brand underline-offset-8" }}
+    activeOptions={{ exact: true }}>Home</Link>
+
+<Link to="/income-statements" className="text-ink-soft hover:text-ink"
+  activeProps={{ className: "font-semibold underline decoration-brand underline-offset-8" }}>
+  Income Statement
+</Link>
+<Link to="/balance-sheet" className="text-ink-soft hover:text-ink"
+  activeProps={{ className: "font-semibold underline decoration-brand underline-offset-8" }}>
+  Balance Sheet
+</Link>
+<Link to="/disclosures"
+  className="text-ink-soft hover:text-ink"
+  activeProps={{ className: "font-semibold underline decoration-brand underline-offset-8" }}>
+  Disclosures
+</Link>
 
 
-<div className="min-h-screen flex flex-col">
-  <header className="w-full">
-    <div className="max-w-6xl mx-auto px-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 py-5 border-b border-edge">
-        <Link to="/" className="text-lg font-semibold text-ink">
-          Kissena Baked Goods
-        </Link>
-
-        <nav className="flex flex-wrap gap-5 text-sm">
-
-  <Link
-    to="/"
-    className="text-ink-soft hover:text-ink"
-    activeProps={{
-      className: "font-semibold underline decoration-brand underline-offset-4",
-    }}
-    activeOptions={{ exact: true }}
-  >
-    Home
-  </Link>
-
-  <Link
-    to="/disclosures"
-    className="text-ink-soft hover:text-ink"
-    activeProps={{
-      className: "font-semibold underline decoration-brand underline-offset-8",
-    }}
-    activeOptions={{ exact: true }}
-  >
-    Disclosures
-  </Link>
-
-        </nav>
-      </div>
-    </div>
-  </header>
-
-
-        
-<main className="w-full max-w-6xl mx-auto flex-1 px-6 py-10">
-  {children}
-</main>
-
-<footer className="w-full">
-  <div className="max-w-6xl mx-auto px-6">
-    <div className="border-t border-edge py-8 text-sm text-ink-soft">
-      <p>Kissena Baked Goods Inc., Astoria, Queens, New York</p>
-      <p>© 20X5 Kissena Baked Goods Inc.</p>
-      <p>A fictional company used for accounting examples.</p>
-    </div>
+</nav>
+  </div>
+</header>
+  
+  <main className="max-w-4xl mx-auto px-6 py-12">{children}</main>
+  <footer className="border-t border-edge mt-16">
+  <div className="max-w-4xl mx-auto px-6 py-8 text-ink-soft">
+    <p>Kissena Baked Goods Inc., Astoria, Queens, New York</p>
+    <p>© 20X5 Kissena Baked Goods Inc.</p>
+    <p>A fictional company used for accounting examples.</p>
   </div>
 </footer>
-</div>
+  <TanStackDevtools
 
-        <TanStackDevtools
           config={{
             position: 'bottom-right',
           }}
@@ -107,3 +97,4 @@ function RootDocument({ children }: { children: React.ReactNode }) {
     </html>
   )
 }
+
