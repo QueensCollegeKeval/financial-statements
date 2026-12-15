@@ -15,7 +15,7 @@ function Home() {
      target="_blank" 
      rel="noopener noreferrer" 
      className="text-brand underline hover:text-ink">
-    DB SALES
+    DB Sales
   </a>. It sells a wholesale line and accepts custom cake orders, including weddings.
   {" "}<span>(The location link opens a new tab.)</span>
 </p>
